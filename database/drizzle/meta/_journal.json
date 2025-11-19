@@ -15,6 +15,13 @@
       "when": 1763399443164,
       "tag": "0001_parallel_kronos",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1763401973660,
+      "tag": "0002_mighty_forgotten_one",
+      "breakpoints": true
     }
   ]
 }

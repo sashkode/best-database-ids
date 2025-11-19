@@ -1,0 +1,1 @@
+ALTER TABLE `id` MODIFY COLUMN `id` binary(16) NOT NULL;

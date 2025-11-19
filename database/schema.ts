@@ -1,5 +1,6 @@
-import { mysqlTable, serial } from "drizzle-orm/mysql-core";
+import { mysqlTable } from "drizzle-orm/mysql-core";
+import { resourceId } from "./resource-id";
 
 export const ids = mysqlTable("id", {
-  id: serial().primaryKey(),
+  id: resourceId("test").primaryKey(),
 });

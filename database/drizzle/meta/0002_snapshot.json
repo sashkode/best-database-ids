@@ -1,0 +1,42 @@
+{
+  "version": "5",
+  "dialect": "mysql",
+  "id": "309282a0-c15f-4e67-9152-5c1047706398",
+  "prevId": "60067fad-a8ed-4f86-99dc-28bf88980d2b",
+  "tables": {
+    "id": {
+      "name": "id",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "binary(16)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "id_id": {
+          "name": "id_id",
+          "columns": [
+            "id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    }
+  },
+  "views": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "tables": {},
+    "indexes": {}
+  }
+}
