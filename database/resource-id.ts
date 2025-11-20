@@ -5,6 +5,10 @@
  * from its prefix, and is exported in a bs58 string of the form
  * `<prefix>_<encodedPayload>`. This provides lightweight obfuscation that is
  * deterministic per prefix.
+ *
+ * Checkout the Youtube video explaining the design:
+ * https://youtu.be/wkwcOCCh6Ic
+ *
  */
 
 import { customType } from "drizzle-orm/mysql-core";
@@ -119,13 +123,15 @@ export const generateResourceId = <Prefix extends string>(
  * @param prefix Prefix namespace for the resource type.
  * @returns Drizzle custom column definition with default value wiring.
  */
-export const resourceId = <Prefix extends string>(prefix: Prefix) => {
-  return customType<{
+export const resourceId = <Name extends string, Prefix extends string>(
+  prefix: Prefix,
+  dbName?: Name
+) =>
+  customType<{
     data: PrefixedId<Prefix> /** User-facing prefixed identifier (e.g. `user_3YQ...`). */;
     driverData: Uint8Array /** Raw UUIDv7 bytes persisted in the database. */;
   }>({
     dataType: () => "binary(16)",
     fromDriver: (internal) => encodeId(prefix, internal),
     toDriver: (external) => decodeId(prefix, external),
-  })().$defaultFn(() => generateResourceId(prefix));
-};
+  })<Name>(dbName!).$defaultFn(() => generateResourceId(prefix));

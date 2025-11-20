@@ -1,4 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Best Database IDs
+
+This is a simple repository demonstrating how to setup custom database IDs that are:
+
+- **Collision Resistant**: Uses UUIDv7 under the hood.
+- **Sortable & Performant**: UUIDv7 is time-ordered, making it friendly for database indexing.
+- **Safe to Expose**: Encrypted with AES-256-ECB using a prefix-derived key, so internal UUIDs aren't leaked.
+- **Pretty / Stripe-Like**: Encoded in Base58 with a readable prefix (e.g., `user_3YQ...`).
+
+## How it works
+
+This project uses [Drizzle ORM](https://orm.drizzle.team/) to implement a custom type for these IDs.
+
+### The Schema
+
+Check out [`database/schema.ts`](./database/schema.ts). It demonstrates how to use the `resourceId` custom type to define a primary key.
+
+### The Implementation
+
+The core logic resides in [`database/resource-id.ts`](./database/resource-id.ts).
+
+At a high level, it:
+1. Generates a **UUIDv7**.
+2. Encrypts it using **AES-256-ECB** with a key derived from the ID prefix and a secret environment variable.
+3. Encodes the result in **Base58** and prepends the prefix.
+
+This ensures that your IDs are secure, opaque to users, but efficient for your database.
+
+## Watch the Video
+
+This repository was created for my YouTube video explaining this design.
+
+[**Watch the video here**](https://youtu.be/wkwcOCCh6Ic)
 
 ## Getting Started
 
